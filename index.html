@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id" class="light scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#fafaf9" id="meta-theme-color">
+    <meta name="description" content="Wikara - Sundanese Based Oriental Food. Menyajikan perpaduan bahan lokal terbaik dengan standar kuliner global.">
+    
+    <link id="dynamic-favicon" rel="icon" type="image/png" href="assets/WIKARA_FAVICON-BLACK.png">
+    <title>Wikara - Sundanese Based Oriental Food</title>
+
+    <!-- Critical Theme & Favicon Script (Prevent FOUC) -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('color-theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const isDark = savedTheme === 'dark' || (!savedTheme && prefersDark);
+            const html = document.documentElement;
+            const favicon = document.getElementById('dynamic-favicon');
+            const metaTheme = document.getElementById('meta-theme-color');
+
+            html.classList.toggle('dark', isDark);
+            html.classList.toggle('light', !isDark);
+            if (favicon) favicon.setAttribute('href', isDark ? 'assets/WIKARA_FAVICON-WHITE.png' : 'assets/WIKARA_FAVICON-BLACK.png');
+            if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0a0a0a' : '#fafaf9');
+        })();
+    </script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        wood: '#8b5a2b',
+                        'wood-dark': '#6d4520',
+                        offwhite: '#fafaf9',
+                        dark: '#1c1917',
+                        darker: '#0a0a0a'
+                    },
+                    boxShadow: {
+                        'layer': '0 25px 50px -12px rgba(0, 0, 0, 0.15), 0 10px 25px -5px rgba(0, 0, 0, 0.08)',
+                        'layer-dark': '0 25px 50px -12px rgba(0, 0, 0, 0.6), 0 10px 25px -5px rgba(0, 0, 0, 0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home" class="theme-transition bg-offwhite dark:bg-darker text-dark dark:text-zinc-100 font-sans overflow-x-hidden min-h-screen antialiased selection:bg-wood selection:text-white">
+
+    <!-- PAGE TRANSITION OVERLAY -->
+    <div id="page-transition-overlay" class="fixed inset-0 z-[9999] bg-offwhite dark:bg-darker transition-opacity duration-500 ease-in-out flex items-center justify-center opacity-100">
+        <div class="wikara-spinner"></div>
+    </div>
+
+    <!-- OVERLAPPING LAYER 1: Nav Tabs & Section 01 -->
+    <div class="relative w-full max-w-7xl mx-auto px-3 sm:px-8 pt-5 sm:pt-12 z-20">
+        
+        <!-- Header: Tabs + Dark Mode Toggle -->
+        <header class="flex justify-between items-end border-b-0 w-full pr-1 sm:pr-4">
+            
+            <!-- Navigation / Tab Folder -->
+            <nav aria-label="Navigasi Utama" class="relative flex flex-1 min-w-0 items-end overflow-x-visible flex-nowrap no-scrollbar space-x-1 sm:space-x-2 pr-1 sm:pr-4">
+                <!-- Active Tab: Home -->
+                <span aria-current="page" class="theme-transition relative z-30 px-3.5 sm:px-10 py-2.5 sm:py-4 bg-white dark:bg-[#1c1917] rounded-t-xl sm:rounded-t-2xl font-bold text-dark dark:text-white text-xs sm:text-base cursor-default whitespace-nowrap uppercase tracking-wider select-none
+                            after:content-[''] after:absolute after:-bottom-[2px] after:left-0 after:right-0 after:h-[4px] after:bg-white dark:after:bg-[#1c1917]">
+                    Home
+                </span>
+                
+                <!-- Mobile Direct Tab: Food -->
+                <a href="./food" class="page-link theme-transition sm:hidden relative z-10 px-3.5 py-2.5 bg-zinc-200 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-400 active:bg-zinc-300 dark:active:bg-zinc-700 hover:text-dark dark:hover:text-white rounded-t-xl font-medium text-xs cursor-pointer whitespace-nowrap uppercase tracking-wider">
+                    Food
+                </a>
+
+                <!-- Mobile Hamburger Tab -->
+                <button id="mobile-menu-button" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-menu"
+                    class="theme-transition sm:hidden relative z-10 px-3 py-2 bg-zinc-200 dark:bg-zinc-800/80 rounded-t-xl flex items-center justify-center hover:bg-zinc-300 dark:hover:bg-zinc-700 active:scale-95 transition">                    
+                    <svg class="w-5 h-5 text-zinc-800 dark:text-zinc-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+
+                <!-- Mobile Dropdown Menu -->
+                <div id="mobile-menu" role="menu" class="hidden sm:hidden absolute top-full left-0 mt-2 w-52 bg-white dark:bg-[#1c1917] border border-zinc-200 dark:border-zinc-700 rounded-2xl shadow-xl overflow-hidden z-50 origin-top-left transition-all">
+                    <a href="./about" role="menuitem" class="page-link block px-5 py-3.5 text-sm font-medium text-dark dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 border-b border-zinc-100 dark:border-zinc-800/60">About</a>
+                    <a href="./location" role="menuitem" class="page-link block px-5 py-3.5 text-sm font-medium text-dark dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800">Location</a>
+                </div>
+
+                <!-- Desktop Tabs -->
+                <a href="./about" class="page-link theme-transition hidden sm:inline-block relative z-10 px-4 sm:px-8 py-2.5 sm:py-3.5 bg-zinc-200 dark:bg-zinc-800/80 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-300 dark:hover:bg-zinc-700 hover:text-dark dark:hover:text-white rounded-t-xl font-medium text-sm sm:text-base cursor-pointer whitespace-nowrap uppercase tracking-wider">
+                    About
+                </a>
+                <a href="./food" class="page-link theme-transition hidden sm:inline-block relative z-10 px-4 sm:px-8 py-2.5 sm:py-3.5 bg-zinc-200 dark:bg-zinc-800/80 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-300 dark:hover:bg-zinc-700 hover:text-dark dark:hover:text-white rounded-t-xl font-medium text-sm sm:text-base cursor-pointer whitespace-nowrap uppercase tracking-wider">
+                    Food
+                </a>
+                <a href="./location" class="page-link theme-transition hidden sm:inline-block relative z-10 px-4 sm:px-8 py-2.5 sm:py-3.5 bg-zinc-200 dark:bg-zinc-800/80 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-300 dark:hover:bg-zinc-700 hover:text-dark dark:hover:text-white rounded-t-xl font-medium text-sm sm:text-base cursor-pointer whitespace-nowrap uppercase tracking-wider">
+                    Location
+                </a>
+            </nav>
+
+            <!-- Dark Mode Toggle -->
+            <button id="theme-toggle" type="button" aria-label="Ubah tema warna" class="theme-transition mb-1 sm:mb-2 ml-2 sm:ml-4 flex-shrink-0 p-2 sm:p-2.5 bg-zinc-200 dark:bg-zinc-800 rounded-full hover:bg-zinc-300 dark:hover:bg-zinc-700 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-wood">
+                <svg id="theme-toggle-dark-icon" class="hidden w-4 h-4 sm:w-5 sm:h-5 text-zinc-700" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                <svg id="theme-toggle-light-icon" class="hidden w-4 h-4 sm:w-5 sm:h-5 text-zinc-300" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path></svg>
+            </button>
+        </header>
+
+        <!-- Hero Card (Section 01) -->
+        <main>
+            <section id="section-01" class="theme-transition relative z-20 flex flex-col-reverse lg:flex-row overflow-hidden bg-white dark:bg-[#1c1917] rounded-tr-[30px] sm:rounded-tr-[40px] rounded-b-[30px] sm:rounded-b-[40px] rounded-tl-none shadow-layer dark:shadow-layer-dark border border-zinc-100 dark:border-zinc-800">
+                
+                <!-- Text Content -->
+                <div class="flex-1 px-4 pt-6 pb-8 sm:px-12 sm:pt-8 sm:pb-16 lg:px-16 lg:pt-12 lg:pb-24 flex flex-col justify-center items-center text-center">
+                    <div class="reveal-hidden flex flex-col items-center w-full">
+                        
+                        <!-- Logo Brand -->
+                        <div class="w-full max-w-[220px] sm:max-w-[280px] mb-2 sm:mb-4 mx-auto flex justify-center -mt-2">
+                            <img src="assets/WIKARA-BLACK.png" alt="Wikara Logo" fetchpriority="high" decoding="async" class="w-full h-auto object-contain block dark:hidden">
+                            <img src="assets/WIKARA-WHITE.png" alt="Wikara Logo" fetchpriority="high" decoding="async" class="w-full h-auto object-contain hidden dark:block">
+                        </div>
+
+                        <p class="text-wood dark:text-[#a67b4f] font-bold tracking-[0.2em] uppercase text-xs sm:text-sm mb-3 sm:mb-4 text-center">Sundanese Based Oriental Food</p>
+                        <h1 class="font-serif text-3xl sm:text-5xl lg:text-7xl font-bold leading-tight mb-4 sm:mb-6">
+                            Elegansi dalam<br>Setiap Gigitan.
+                        </h1>
+                        <p class="text-zinc-500 dark:text-zinc-400 text-sm sm:text-lg lg:text-xl mb-8 sm:mb-10 max-w-lg leading-relaxed mx-auto">
+                            Menyajikan perpaduan bahan lokal terbaik dengan standar kuliner global. Nikmati pengalaman bersantap yang tak terlupakan di pusat kota.
+                        </p>
+                        
+                        <div class="flex flex-col items-center gap-4 sm:gap-6 w-full max-w-md mx-auto">
+                            <div class="flex flex-row items-center justify-center gap-3 sm:gap-6 w-52">
+                                <a href="./food" class="page-link flex-1 bg-wood text-white px-2 py-2.5 sm:px-6 sm:py-4 rounded-full font-medium hover:bg-wood-dark transition-transform hover:-translate-y-1 active:translate-y-0 duration-300 shadow-lg text-sm sm:text-base text-center">
+                                    Lihat Menu
+                                </a>
+                            </div>
+                            <a href="./about" class="page-link text-dark dark:text-white border-b border-dark dark:border-white pb-1 font-medium hover:text-wood dark:hover:text-[#a67b4f] hover:border-wood dark:hover:border-[#a67b4f] transition-colors duration-300 text-sm sm:text-base">
+                                Kenali kami
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Hero Image -->
+                <div class="flex-1 relative min-h-[250px] sm:min-h-[400px] lg:min-h-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" 
+                         alt="Suasana elegan restoran Wikara" 
+                         fetchpriority="high"
+                         decoding="async"
+                         class="absolute inset-0 w-full h-full object-cover object-center transform hover:scale-105 transition-transform duration-1000">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent dark:from-black/60 pointer-events-none"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- OVERLAPPING LAYER 2: Section 02 (Signature Menu — Synced with Google Sheets) -->
+    <div class="theme-transition relative w-full bg-zinc-100 dark:bg-darker z-10 pt-24 sm:pt-32 lg:pt-48 pb-20 sm:pb-32 -mt-12 sm:-mt-16 lg:-mt-24 border-t border-transparent">
+        <section id="section-02" aria-labelledby="menu-highlight-heading" class="max-w-7xl mx-auto px-4 sm:px-8">
+            
+            <div class="text-center mb-10 sm:mb-16 reveal-hidden">
+                <p class="text-wood dark:text-[#a67b4f] font-bold tracking-[0.2em] uppercase text-sm mb-3">Highlight</p>
+                <h2 id="menu-highlight-heading" class="font-serif text-2xl sm:text-5xl font-bold">Menu Andalan</h2>
+                <div class="w-20 h-1 bg-wood mx-auto mt-6 rounded-full"></div>
+            </div>
+
+            <!-- Diisi otomatis dari Best Seller Google Sheets -->
+            <div id="home-highlight-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-10">
+                <div class="skeleton-pulse h-96 rounded-2xl bg-white dark:bg-[#1c1917]"></div>
+                <div class="skeleton-pulse h-96 rounded-2xl bg-white dark:bg-[#1c1917]"></div>
+                <div class="skeleton-pulse h-96 rounded-2xl bg-white dark:bg-[#1c1917]"></div>
+            </div>
+            
+            <div class="flex justify-center mt-10 sm:mt-12">
+                <a href="./food"
+                   class="page-link inline-flex items-center justify-center gap-2 bg-wood text-white px-6 py-3.5 rounded-full font-medium hover:bg-wood-dark transition-transform hover:-translate-y-1 active:translate-y-0 duration-300 shadow-lg text-sm sm:text-base">
+                    Cek Menu Lainnya
+                    <span aria-hidden="true">→</span>
+                </a>
+            </div>
+
+        </section>
+    </div>
+
+    <footer class="bg-darker border-t border-zinc-900 text-zinc-500 py-10 text-center text-sm">
+        <p>© 2026 Wikara Web Development. <br> Website By Vexa WebStudio</p>
+    </footer>
+
+    <!-- Modular Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

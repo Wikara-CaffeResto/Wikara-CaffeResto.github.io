@@ -1,0 +1,134 @@
+/* ============================================================================
+   WIKARA CAFFE & RESTO — GLOBAL STYLESHEET (CUSTOMER WEBSITE)
+   File: css/style.css
+   ============================================================================ */
+
+/* Prevent FOUC pada Page Transition Overlay */
+html.light #page-transition-overlay { background-color: #fafaf9; }
+html.dark #page-transition-overlay { background-color: #0a0a0a; }
+
+.wikara-spinner {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 9999px;
+    border: 4px solid #e4e4e7;
+    border-top-color: #8b5a2b;
+    animation: wikara-spin 0.8s linear infinite;
+}
+
+html.dark .wikara-spinner {
+    border-color: #27272a;
+    border-top-color: #8b5a2b;
+}
+
+@keyframes wikara-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Hide Scrollbar */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Smooth Theme Switch */
+.theme-transition {
+    transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* GPU-Accelerated Scroll Reveal */
+.reveal-hidden {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0);
+    transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+
+.reveal-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+/* Google Maps Soft Dark Mode Filter */
+html.dark .map-embed-frame {
+    filter: invert(90%) hue-rotate(180deg) contrast(92%) brightness(95%);
+}
+
+/* Modal Transitions (Bottom Sheet on Mobile, Centered Card on Desktop) */
+.overlay-backdrop {
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.overlay-backdrop.modal-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.overlay-backdrop.modal-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.modal-content {
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: translateY(100%);
+}
+
+@media (min-width: 640px) {
+    .modal-content {
+        transform: translateY(32px) scale(0.96);
+    }
+}
+
+.overlay-backdrop.modal-visible .modal-content {
+    transform: translateY(0) scale(1);
+}
+
+/* Category Accordion Transition */
+.category-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.category-content.expanded {
+    grid-template-rows: 1fr;
+}
+
+.category-content > div {
+    overflow: hidden;
+}
+
+.category-icon {
+    transition: transform 0.3s ease;
+}
+
+.expanded-icon {
+    transform: rotate(180deg);
+}
+
+/* Skeleton Shimmer Loader untuk Katalog Menu */
+.skeleton-pulse {
+    animation: wikara-pulse 1.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes wikara-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    .reveal-hidden,
+    .theme-transition,
+    .overlay-backdrop,
+    .modal-content,
+    .category-content,
+    .category-icon,
+    .skeleton-pulse {
+        transition: none !important;
+        animation: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+    }
+}
